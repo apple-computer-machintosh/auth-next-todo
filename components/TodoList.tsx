@@ -1,20 +1,15 @@
-import { fetchTodo } from "@/app/todos/action";
 import { SelectTodo } from "@/lib/db/schema";
+import { TodoItem } from "./TodoItem";
 
-export async function TodoList() {
-  const todos = await fetchTodo();
+interface TodoListProps {
+  todos: SelectTodo[];
+}
 
-  if (!Array.isArray(todos)) {
-    console.error("fetchTodoには値がありません");
-    return <div>Todoが見つかりませんでした。</div>;
-  }
-
+export function TodoList({ todos }: TodoListProps) {
   return (
     <ul>
       {todos.map((todo: SelectTodo) => (
-        <li key={todo.id}>
-          <span>{todo.task}</span>
-        </li>
+        <TodoItem key={todo.id} todo={todo} />
       ))}
     </ul>
   );
